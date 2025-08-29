@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://babjwggby86br"]
+
+[ext_resource type="Script" uid="uid://x8llywmlae80" path="res://Hand.gd" id="1_xhfnw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xhfnw"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Player" type="Node3D"]
+
+[node name="Origin" type="XROrigin3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="XRCamera3D" type="XRCamera3D" parent="Origin"]
+
+[node name="XRController3D" type="XRController3D" parent="Origin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.26483)
+tracker = &"right_hand"
+script = ExtResource("1_xhfnw")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="Origin/XRController3D"]
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Origin/XRController3D/RigidBody3D"]
+shape = SubResource("BoxShape3D_xhfnw")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Origin/XRController3D/RigidBody3D"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 0.5, 0, 0, 0, 15, 0, -0.25, 0)
+use_collision = true

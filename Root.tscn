@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://ck8wabmohhgwg"]
+
+[ext_resource type="Script" uid="uid://x61vkty7beqe" path="res://root.gd" id="1_24d08"]
+[ext_resource type="PackedScene" uid="uid://babjwggby86br" path="res://Player.tscn" id="1_gxo8o"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_24d08"]
+sky_horizon_color = Color(0.684748, 0.701998, 0.725998, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.2, 1)
+ground_horizon_color = Color(0.684748, 0.701998, 0.725998, 1)
+
+[sub_resource type="Sky" id="Sky_170dk"]
+sky_material = SubResource("ProceduralSkyMaterial_24d08")
+
+[sub_resource type="Environment" id="Environment_cwqeq"]
+background_mode = 2
+sky = SubResource("Sky_170dk")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_24d08"]
+
+[node name="Root" type="Node3D"]
+script = ExtResource("1_24d08")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_cwqeq")
+
+[node name="Player" parent="." instance=ExtResource("1_gxo8o")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.20291)
+mesh = SubResource("BoxMesh_24d08")
